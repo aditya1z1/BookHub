@@ -1,0 +1,36 @@
+import { Link } from 'react-router-dom'
+import { ArrowRight, BookOpen, Search, Sparkles, ShieldCheck, Recycle, Truck, Quote } from 'lucide-react'
+import './HomePage.css'
+import { BookCard, CategoryCard } from '../components/ui'
+
+const categories = [
+  ['NCERT Class 1 to Class 12','01','School'],['CBSE Books','02','School'],['ICSE Books','03','School'],['State Board Books','04','School'],
+  ['BCA','05','College'],['B.Tech','06','College'],['UPSC','07','Exam prep'],['JEE','08','Exam prep'],['Programming Languages','</>','Tech'],['Novels','09','Fiction'],
+]
+const testimonials = [
+  ['I found my favorite novel for half the price. The book arrived in lovely condition and the whole experience felt personal.','Maya R.','BookHub reader'],
+  ['Listing the textbooks I no longer needed was so easy. They found a new home, and I made room for next semester.','Daniel K.','Student seller'],
+  ['The best place to find affordable exam prep books. I love that the books keep circulating instead of sitting on a shelf.','Priya S.','BookHub reader'],
+]
+
+function ShowcaseCard({book,onAdd,onWish,used=false}){
+  return <BookCard book={used&&book.condition==='New'?{...book,condition:'Used'}:book} onAdd={onAdd} onWish={onWish}/>
+}
+
+function BookSection({eyebrow,title,description,books,onAdd,onWish,used=false,anchor}){return <section className="home-section" id={anchor}><div className="home-section-head"><div><span className="home-eyebrow">{eyebrow}</span><h2>{title}</h2><p>{description}</p></div><Link to="/books" className="home-view-link">View all <ArrowRight size={16}/></Link></div><div className="showcase-grid">{books.map(book=><ShowcaseCard key={`${title}-${book.id}`} book={book} onAdd={onAdd} onWish={onWish} used={used}/>)}</div></section>}
+
+export default function HomePage({books,onAdd,onWish}){
+  const featured=books.slice(0,4), best=books.slice(2,6), recent=[...books].reverse().slice(0,4), secondHand=books.filter(book=>book.condition!=='New').slice(0,4)
+  return <main className="bookhub-home">
+    <section className="home-hero"><div className="hero-halo hero-halo-one"/><div className="hero-halo hero-halo-two"/><div className="home-hero-copy"><div className="home-eyebrow"><Sparkles size={15}/> YOUR COMMUNITY BOOKSTORE</div><h1>Your Next Favorite<br/>Book Starts <em>Here</em></h1><p>Buy, Sell, and Discover Books at the Best Prices.</p><div className="home-hero-actions"><Link to="/books" className="home-primary"><Search size={17}/> Search books</Link><Link to="/books" className="home-secondary">Explore Books <ArrowRight size={16}/></Link></div><div className="hero-proof"><span className="proof-icon"><ShieldCheck size={17}/></span><span><b>A better way to find your next read</b><small>Thousands of books, one reader-powered marketplace</small></span></div></div><div className="hero-illustration" aria-label="A stack of books waiting to be discovered"><div className="hero-spark spark-a">✦</div><div className="hero-spark spark-b">✦</div><div className="hero-orbit"/><img className="hero-book hero-book-back" src={books[1]?.cover} alt=""/><img className="hero-book hero-book-middle" src={books[2]?.cover} alt=""/><img className="hero-book hero-book-front" src={books[0]?.cover} alt="A featured book from BookHub"/><div className="hero-note"><span><BookOpen size={17}/></span><div><b>Stories worth sharing</b><small>Find one you’ll love</small></div></div><div className="hero-sticker">Read more.<br/><i>Spend less.</i></div></div></section>
+    <section className="home-perks"><div><span><ShieldCheck/></span><div><b>Reader protected</b><small>Shop with confidence</small></div></div><div><span><Recycle/></span><div><b>Books get another life</b><small>Good reads, less waste</small></div></div><div><span><Truck/></span><div><b>Delivered with care</b><small>Tracking on every order</small></div></div></section>
+    <section className="home-section category-section" id="categories"><div className="home-section-head"><div><span className="home-eyebrow">A SHELF FOR EVERY READER</span><h2>Explore by category</h2><p>From school essentials to your next late-night page turn.</p></div><Link to="/books" className="home-view-link">All categories <ArrowRight size={16}/></Link></div><div className="category-grid">{categories.map(([name,,type])=><CategoryCard title={name} to={`/books?category=${encodeURIComponent(name)}`} icon={type==='School'?'▤':type==='College'?'⌂':type==='Tech'?'⌘':'✦'} key={name}/>)}</div></section>
+    <BookSection eyebrow="HANDPICKED FOR YOU" title="Featured books" description="Reader-loved books and brilliant finds at a better price." books={featured} onAdd={onAdd} onWish={onWish}/>
+    <section className="best-sellers-band"><BookSection eyebrow="THE CROWD HAS GOOD TASTE" title="Best sellers" description="The books readers can’t stop recommending." books={best} onAdd={onAdd} onWish={onWish}/></section>
+    <BookSection eyebrow="FRESH ON THE SHELF" title="Recently added" description="Just listed by readers. Be the first to discover them." books={recent} onAdd={onAdd} onWish={onWish}/>
+    <BookSection eyebrow="A STORY, SECOND TIME AROUND" title="Second-hand favorites" description="Gently read, carefully loved, ready for a new bookshelf." books={secondHand} onAdd={onAdd} onWish={onWish} used/>
+    <section className="seller-cta" id="about"><div className="seller-art"><span className="seller-sun"/><span className="seller-book seller-book-a">BOOKS</span><span className="seller-book seller-book-b">A GOOD<br/>STORY</span><span className="seller-book seller-book-c">READ</span><span className="seller-star">✳</span></div><div className="seller-copy"><span className="home-eyebrow">PASS THE STORY ALONG</span><h2>Make room on your shelf.<br/><em>Make someone’s day.</em></h2><p>Turn the books you’ve finished into someone else’s next favorite. Listing takes just a few minutes.</p><ul><li><span>✓</span> Reach readers who are looking for your book</li><li><span>✓</span> Choose your price and book condition</li><li><span>✓</span> Give great stories another chapter</li></ul><Link to="/sell" className="home-primary">Become a seller <ArrowRight size={17}/></Link></div></section>
+    <section className="testimonial-section"><div className="home-section-head"><div><span className="home-eyebrow">KIND WORDS FROM OUR COMMUNITY</span><h2>Readers find their people here.</h2><p>A few notes from readers and sellers in the BookHub community.</p></div><div className="testimonial-score"><strong>4.9</strong><span>★★★★★</span><small>Community rating</small></div></div><div className="testimonial-grid">{testimonials.map(([quote,name,role])=><article className="testimonial-card" key={name}><Quote size={20}/><p>“{quote}”</p><div className="testimonial-person"><span>{name.split(' ').map(x=>x[0]).join('')}</span><div><b>{name}</b><small>{role}</small></div><div className="testimonial-stars">★★★★★</div></div></article>)}</div></section>
+    <section className="home-bottom-cta"><div><span className="home-eyebrow">YOUR NEXT CHAPTER IS WAITING</span><h2>Come find a book to love.</h2><p>Browse the shelves and see where a good story takes you.</p></div><Link to="/books" className="home-primary">Explore all books <ArrowRight size={17}/></Link></section>
+  </main>
+}
